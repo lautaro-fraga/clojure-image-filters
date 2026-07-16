@@ -47,4 +47,4 @@ lein run
 
 ### Agradecimientos
 
-Agradezco al profesor Diego Essaya, al JTP Santiago Maraggi, al ayudante de cátedra Luca Saluzzi, que fue el corrector del trabajo práctico y a Luca Ezequiel Ranieli, que fue mi compañero en el trabajo práctico.
+Agradezco al profesor Diego Essaya, al JTP Santiago Maraggi, al ayudante de cátedra Luca Salluzzi, que fue el corrector del trabajo práctico y a Luca Ezequiel Ranieli, que fue mi compañero en el trabajo práctico.
