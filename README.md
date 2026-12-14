@@ -1,50 +1,54 @@
-# Procesamiento de imágenes con programación funcional
+<p align="right">
+  <b>English</b> | <a href="README.es.md">Español</a>
+</p>
 
-Procesador de imágenes de escritorio construido bajo el paradigma de programación funcional. La aplicación permite cargar imágenes y aplicar transformaciones matemáticas tanto a nivel de píxel como por convolución.
+# Functional Image Processing
 
-**Filtros implementados:** Escala de grises, Desenfoque Gaussiano, Inversión de Color, Filtro Rojo, Opacidad.
+A desktop image processing application built using the functional programming paradigm. The application allows users to load images and apply both pixel-level and convolution-based mathematical transformations.
 
-**Tecnologías utilizadas:** Clojure, JavaFX.
+**Implemented filters:** Grayscale, Gaussian Blur, Color Inversion, Red Filter, Opacity.
 
-### Contexto
-Este proyecto surge de un trabajo práctico del curso Essaya de la materia Paradigmas de Programación (TB025) de la carrera Ingeniería Informática de la FIUBA. La consigna general del trabajo práctico era desarrollar una aplicación de procesamiento de imágenes basada en filtros compuestos, centrándose en el modelado funcional, la composición de transformaciones y la separación clara entre lógica pura de procesamiento, entrada/salida de archivos, e interfaz de usuario. Una de las condiciones de la consigna era que las funciones de los filtros fueran puras y opcionalmente se podía usar paralelismo para el procesamiento de la imagen. 
+**Technologies used:** Clojure, JavaFX
 
-En este repositorio modifiqué la lógica del procesamiento de imagen del trabajo práctico para mejorar la velocidad de procesamiento de la imagen:
-* Implementé los filtros con funciones impuras, las cuales leen un buffer y escriben en otro buffer para evitar copias innecesarias y así mejorar el rendimiento del programa. 
-* Los buffers están dentro del entorno de una función que aplica los filtros en una cantidad de hilos equivalente a la cantidad de procesadores disponibles para el programa y luego de cada aplicación de un filtro invierte los buffers para que el siguiente filtro lea de la imagen actualizada y escriba en la imagen desactualizada. 
-* Uso dos buffers porque necesito el estado original de los pixeles para aplicar el Desenfoque Gaussiano, el cual es un filtro por convolución.
+### Background
 
-A continuación muestro el resultado de aplicar un filtro a una imagen:
+This project originated as a programming assignment for the Essaya course of Programming Paradigms (TB025) in the Computer Engineering program at FIUBA. The goal of the assignment was to develop an image processing application based on composable filters, with an emphasis on functional modeling, transformation composition, and a clear separation between pure image processing logic, file I/O, and the user interface. One of the assignment requirements was that filter functions be pure, while parallel image processing was optional.
+
+In this repository, I modified the original image processing implementation to improve performance:
+
+* I implemented the filters using impure functions that read from one buffer and write to another, avoiding unnecessary copies and significantly improving performance.
+* The buffers are encapsulated within a function that applies the filters using a number of threads equal to the number of processors available to the application. After each filter is applied, the buffers are swapped so that the next filter reads from the updated image and writes to the outdated one.
+* I use two buffers because the original pixel values must be preserved when applying the Gaussian Blur filter, which is implemented as a convolution filter.
+
+Below is an example of applying a filter to an image:
 
 ### Original
 
 ![Original](screenshots/original.png)
 
 
-### Filtrada
+### Filtered
 
-![Filtrada](screenshots/filtered.png)
+![Filtered](screenshots/filtered.png)
 
 ---
 
-### Instrucciones de ejecución
+### Running the Application
 
-**Requisito previo:** Leiningen
+**Prerequisite: Leiningen**
 
-Comando para instalar Leiningen: 
+Install Leiningen with:
 ```bash
 sudo apt install leiningen
 ```
 
-Página de Leiningen: <a href=https://leiningen.org/>https://leiningen.org</a>
+Leiningen website: <a href=https://leiningen.org/>https://leiningen.org</a>
 
-Para ejecutar la aplicacion, dentro de la carpeta image_filter ejecutar en la terminal:
+To run the application, open a terminal inside the image_filter directory and execute:
 ```
 lein run
 ```
 
----
+### Acknowledgments
 
-### Agradecimientos
-
-Agradezco al profesor Diego Essaya, al JTP Santiago Maraggi, al ayudante de cátedra Luca Salluzzi, que fue el corrector del trabajo práctico y a Luca Ezequiel Ranieli, que fue mi compañero en el trabajo práctico.
+I would like to thank Professor Diego Essaya, Head of Practical Assignments Santiago Maraggi, Teaching Assistant Luca Salluzzi, who reviewed the assignment, and Luca Ezequiel Ranieli, my teammate for the original project.
